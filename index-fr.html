@@ -513,6 +513,108 @@
         #lang-switcher select:hover {
             background-color: var(--accent-color);
         }
+
+        /* Seasonal cross-promo card (remove on 2026-12-25) */
+        .mah-promo-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            max-width: 440px;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 18px auto 0;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 204, 0, 0.48);
+            background: rgba(13, 27, 51, 0.92);
+            color: #FFFFFF;
+            text-decoration: none;
+            text-align: left;
+            font-family: 'Arial', sans-serif;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .mah-promo-card:hover {
+            border-color: #FFCC00;
+            background: rgba(20, 42, 78, 0.96);
+            transform: translateY(-1px);
+        }
+
+        .mah-promo-card:focus-visible {
+            outline: 2px solid #00BFFF;
+            outline-offset: 3px;
+            border-color: #FFCC00;
+        }
+
+        .mah-promo-body {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .mah-promo-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #FFCC00;
+            line-height: 1.3;
+            overflow-wrap: break-word;
+        }
+
+        .mah-promo-desc {
+            font-size: 0.88rem;
+            color: #E6F0FF;
+            line-height: 1.35;
+            overflow-wrap: break-word;
+        }
+
+        .mah-promo-cta {
+            flex-shrink: 0;
+            padding: 6px 11px;
+            border-radius: 6px;
+            background: rgba(255, 204, 0, 0.16);
+            border: 1px solid rgba(255, 204, 0, 0.55);
+            color: #FFCC00;
+            font-size: 0.82rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .mah-promo-sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 480px) {
+            .mah-promo-card {
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 10px 12px;
+            }
+
+            .mah-promo-cta {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mah-promo-card {
+                transition: none;
+            }
+
+            .mah-promo-card:hover {
+                transform: none;
+            }
+        }
     </style>
     
     <!-- Structured Data (JSON-LD) -->
@@ -598,7 +700,21 @@
             <h1 class="arcade-font">PAC-MAN</h1>
             <p class="subtitle">Le jeu d'arcade culte de poursuite dans les labyrinthes, maintenant dans votre navigateur</p>
             <p style="font-size: 0.9rem; opacity: 0.8; margin: 10px 0;">🇫🇷 Jeu HTML5 gratuit</p>
-            <a href="game-fr.html" class="play-btn">JOUER MAINTENANT</a>
+            <a href="game-fr.html" class="play-btn plausible-event-name=Play+Now+Click">JOUER MAINTENANT</a>
+            <!-- Seasonal cross-promo card: remove on 2026-12-25 -->
+            <a
+                href="https://myadventhouse.com/fr?utm_source=pacman"
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="mah-promo-card plausible-event-name=Holiday+Card+Click"
+            >
+                <span class="mah-promo-body">
+                    <span class="mah-promo-eyebrow">🎄 Pause de Noël</span>
+                    <span class="mah-promo-desc">Calendrier de l’Avent de 24 fenêtres entre amis · Gratuit, sans inscription</span>
+                </span>
+                <span class="mah-promo-cta" aria-hidden="true">Essayer ↗</span>
+                <span class="mah-promo-sr"> (s’ouvre dans un nouvel onglet)</span>
+            </a>
         </div>
     </header>
     
